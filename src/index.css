@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.14) 25%,
+    rgba(148, 163, 184, 0.28) 50%,
+    rgba(148, 163, 184, 0.14) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Gentle SVG illustration animations for the 10 Learning Dashboard cards */
+@keyframes ll-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes ll-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ll-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes ll-pulse-soft {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes ll-page-flip {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.72); }
+}
+
+@keyframes ll-lid-lift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-3deg); }
+}
+
+@keyframes ll-bar-wave {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes ll-slide-x {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes ll-rise-spark {
+  0% { transform: translateY(4px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-5px); opacity: 0; }
+}
+
+.ll-anim-float {
+  animation: ll-float 3.6s ease-in-out infinite;
+}
+.ll-anim-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ll-spin-slow 11s linear infinite;
+}
+.ll-anim-spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ll-spin-reverse 9s linear infinite;
+}
+.ll-anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ll-pulse-soft 2.6s ease-in-out infinite;
+}
+.ll-anim-page {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: ll-page-flip 3.2s ease-in-out infinite;
+}
+.ll-anim-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ll-lid-lift 3s ease-in-out infinite;
+}
+.ll-anim-wave-1 { animation: ll-bar-wave 2.4s ease-in-out infinite 0s; }
+.ll-anim-wave-2 { animation: ll-bar-wave 2.4s ease-in-out infinite 0.25s; }
+.ll-anim-wave-3 { animation: ll-bar-wave 2.4s ease-in-out infinite 0.5s; }
+.ll-anim-wave-4 { animation: ll-bar-wave 2.4s ease-in-out infinite 0.75s; }
+.ll-anim-slide { animation: ll-slide-x 2.6s ease-in-out infinite; }
+.ll-anim-spark { animation: ll-rise-spark 2.4s ease-in-out infinite; }
+
+/* Live Study Wallpaper background animations */
+@keyframes wp-cloud-drift {
+  0%, 100% { transform: translateX(-28px) translateY(0px); }
+  50% { transform: translateX(32px) translateY(-6px); }
+}
+
+@keyframes wp-cloud-drift-rev {
+  0%, 100% { transform: translateX(26px) translateY(0px); }
+  50% { transform: translateX(-30px) translateY(5px); }
+}
+
+@keyframes wp-ray-pulse {
+  0%, 100% { opacity: 0.22; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(1.04); }
+}
+
+@keyframes wp-shape-drift {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(12px, -16px) rotate(8deg); }
+}
+
+@keyframes wp-star-twinkle {
+  0%, 100% { opacity: 0.28; transform: scale(0.9); }
+  50% { opacity: 0.92; transform: scale(1.18); }
+}
+
+.wp-cloud-1 { animation: wp-cloud-drift 28s ease-in-out infinite; }
+.wp-cloud-2 { animation: wp-cloud-drift-rev 34s ease-in-out infinite; }
+.wp-ray {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: wp-ray-pulse 12s ease-in-out infinite;
+}
+.wp-shape-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wp-shape-drift 18s ease-in-out infinite;
+}
+.wp-shape-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wp-shape-drift 22s ease-in-out infinite reverse;
+}
+.wp-star-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wp-star-twinkle 4.5s ease-in-out infinite;
+}
+.wp-star-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wp-star-twinkle 6s ease-in-out infinite 1.4s;
+}
+.wp-star-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wp-star-twinkle 5.2s ease-in-out infinite 0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .ll-anim-float,
+  .ll-anim-spin,
+  .ll-anim-spin-rev,
+  .ll-anim-pulse,
+  .ll-anim-page,
+  .ll-anim-lid,
+  .ll-anim-wave-1,
+  .ll-anim-wave-2,
+  .ll-anim-wave-3,
+  .ll-anim-wave-4,
+  .ll-anim-slide,
+  .ll-anim-spark,
+  .wp-cloud-1,
+  .wp-cloud-2,
+  .wp-ray,
+  .wp-shape-1,
+  .wp-shape-2,
+  .wp-star-1,
+  .wp-star-2,
+  .wp-star-3 {
+    animation: none !important;
+  }
+}
