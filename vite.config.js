@@ -9,4 +9,17 @@ export default defineConfig({
       plugins: [],
     },
   },
+  build: {
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-motion': ['framer-motion'],
+          'vendor-three': ['three'],
+          'vendor-icons': ['lucide-react'],
+        },
+      },
+    },
+  },
 });
